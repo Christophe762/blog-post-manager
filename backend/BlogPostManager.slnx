@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BlogPostManager.Api/BlogPostManager.Api.csproj" />
+  <Project Path="BlogPostManager.Tests/BlogPostManager.Tests.csproj" />
+</Solution>

@@ -1,0 +1,27 @@
+cat > .gitignore <<'EOF'
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+
+# Node
+node_modules/
+dist/
+build/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+EOF
