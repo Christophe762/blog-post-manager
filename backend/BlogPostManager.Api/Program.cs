@@ -2,6 +2,7 @@ using BlogPostManager.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using BlogPostManager.Api.Interfaces;
 using BlogPostManager.Api.Services;
+using BlogPostManager.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,8 +17,13 @@ var connectionString = builder.Configuration
 builder.Services.AddDbContext<BlogPostDbContext>(options =>
     options.UseNpgsql(connectionString));
 builder.Services.AddScoped<IBlogPostService, BlogPostService>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {
