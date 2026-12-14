@@ -9,10 +9,14 @@ namespace BlogPostManager.Api.Services;
 public sealed class BlogPostService : IBlogPostService
 {
     private readonly BlogPostDbContext _context;
+    private readonly ILogger<BlogPostService> _logger;
 
-    public BlogPostService(BlogPostDbContext context)
+    public BlogPostService(
+        BlogPostDbContext context,
+        ILogger<BlogPostService> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public async Task<IReadOnlyList<BlogPostResponse>> GetAllAsync(
@@ -46,15 +50,19 @@ public sealed class BlogPostService : IBlogPostService
         var post = new BlogPost
         {
             Id = Guid.NewGuid(),
-            Title = request.Title.Trim(),
-            Content = request.Content.Trim(),
-            Author = request.Author.Trim(),
+            Title = request.Title,
+            Content = request.Content,
+            Author = request.Author,
             CreatedAt = DateTimeOffset.UtcNow
         };
 
         _context.BlogPosts.Add(post);
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        _logger.LogInformation(
+    "Blog post {BlogPostId} created successfully",
+    post.Id);
 
         return MapToResponse(post);
     }
@@ -74,12 +82,16 @@ public sealed class BlogPostService : IBlogPostService
             return null;
         }
 
-        post.Title = request.Title.Trim();
-        post.Content = request.Content.Trim();
-        post.Author = request.Author.Trim();
+        post.Title = request.Title;
+        post.Content = request.Content;
+        post.Author = request.Author;
         post.UpdatedAt = DateTimeOffset.UtcNow;
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        _logger.LogInformation(
+    "Blog post {BlogPostId} updated successfully",
+    post.Id);
 
         return MapToResponse(post);
     }
@@ -102,6 +114,10 @@ public sealed class BlogPostService : IBlogPostService
 
         await _context.SaveChangesAsync(cancellationToken);
 
+        _logger.LogInformation(
+    "Blog post {BlogPostId} deleted successfully",
+    post.Id);
+    
         return true;
     }
 
