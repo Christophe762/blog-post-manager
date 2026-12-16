@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/.vs/
+**/.idea/
+**/.vscode/
+
+BlogPostManager.Tests/
+
+.git
+.gitignore
+
+**/.env
+**/.env.*
+**/*.user
+**/*.log
+**/.DS_Store
