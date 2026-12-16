@@ -532,7 +532,7 @@ npm run dev
 
 Open:
 
-http://localhost:5107
+http://localhost:5173
 
 The Vite development proxy forwards API requests to the backend. Its target port must match the HTTP port configured for the ASP.NET Core application.
 
